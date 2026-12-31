@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "generated": "2026-11-19",
+  "versions": [
+    {
+      "version": "33.0.1",
+      "release_date": "2026-11-01",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/33.0.1-1%402026-11-01_1793557599/OBS_Studio-33.0.1-1-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "d48393532beb1719c5da3d559cacc427fcf9c0d6f73035aebc6f57c36c562a0a",
+          "size": 235635394,
+          "mirrors": [
+            {
+              "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20261114-130707/OBS-Studio_33.0.1-1-archimage5.0-full-x86_64.AppImage",
+              "provider": "ivan-hc-full",
+              "sha256": "7a56cf9016b41df167d9c3eafa984b3629d7e570b90c3f71ee389aaaa082b2ec",
+              "size": 286255608
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "32.2.2",
+      "release_date": "2026-10-22",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/32.2.2-1%402026-10-22_1792687635/OBS_Studio-32.2.2-1-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "a2e42dc2434df9a662cb875b85d15e47be5738c74ced5a446b40d4543fa2b642",
+          "size": 232724365,
+          "mirrors": [
+            {
+              "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20261024-102748/OBS-Studio_32.2.2-1-archimage5.0-full-x86_64.AppImage",
+              "provider": "ivan-hc-full",
+              "sha256": "20329d6b7e6f8fb54928beb5ce4b33dbc719dc1055c3a9b18077aea16aed0e94",
+              "size": 281160184
+            }
+          ]
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20261024-102748/OBS-Studio_32.2.2-1-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "223a49ca2020268419cab27e115dde5d696788d68c3f7479dfd36a93ad241dfb",
+          "size": 130710008
+        }
+      }
+    },
+    {
+      "version": "32.2.1",
+      "release_date": "2026-08-01",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260801-082546/OBS-Studio_32.2.1-1-archimage5.0-full-x86_64.AppImage",
+          "provider": "ivan-hc-full",
+          "sha256": "edfe4e8509a096e2babc5d5153a50eb1719516c992f3444296946e880142b6da",
+          "size": 256510456
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260801-082546/OBS-Studio_32.2.1-1-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "da661be252f1974e61ef90ba715749e1df6661782948033e1e145c89f5c4d2de",
+          "size": 153459192
+        }
+      }
+    },
+    {
+      "version": "32.1.2",
+      "release_date": "2026-07-25",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/32.1.2-7%402026-08-01_1785585195/OBS_Studio-32.1.2-7-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "be753af24001e198ae6eb3e71c4da0443228cb9323fd094f6634611c4dc3166a",
+          "size": 231911508,
+          "mirrors": [
+            {
+              "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260725-081106/OBS-Studio_32.1.2-1-archimage5.0-full-x86_64.AppImage",
+              "provider": "ivan-hc-full",
+              "sha256": "61541f53b22da11b570518287aeda5576365edb446258540d2ef8a3134ffdfe4",
+              "size": 256272888
+            }
+          ]
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260725-081106/OBS-Studio_32.1.2-1-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "bc19229fcd3c48427226acea646fe9ca654f73884375a94214d52e7ca45c86f6",
+          "size": 153233912
+        }
+      }
+    },
+    {
+      "version": "32.1.0",
+      "release_date": "2026-04-01",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/32.1.0-2%402026-04-01_1775040480/OBS_Studio-32.1.0-2-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "c7b5c85223e47a4a5068652d389a01d70cca8a7fc079372a6e9c572b45144953",
+          "size": 199244897
+        }
+      }
+    },
+    {
+      "version": "32.0.4",
+      "release_date": "2026-03-01",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/32.0.4-1%402026-03-01_1772357517/OBS_Studio-32.0.4-1-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "8f9657eea7ac466fcfebf733945c85f797e2acb1e342fb98c9b96702f37d9869",
+          "size": 196934983,
+          "mirrors": [
+            {
+              "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260425-072424/OBS-Studio_32.0.4-2-archimage5.0-full-x86_64.AppImage",
+              "provider": "ivan-hc-full",
+              "sha256": "ad4226d52096392550c623e6630afdb7c69daec9d4a2786ed0badbf3bd676396",
+              "size": 253270520
+            }
+          ]
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20260425-072424/OBS-Studio_32.0.4-2-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "77e0ed2ab217636d58c7348d769f40613770b9ac34ba79d364798c1f04bd9d11",
+          "size": 150235640
+        }
+      }
+    },
+    {
+      "version": "32.0.3",
+      "release_date": "2025-12-13",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251213-064121/OBS-Studio_32.0.3-1-archimage5.0-full-x86_64.AppImage",
+          "provider": "ivan-hc-full",
+          "sha256": "6a09a1b5293a808b1f5910b2efa16799b024537b205f2b111d42ace3861c1802",
+          "size": 260311544
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251213-064121/OBS-Studio_32.0.3-1-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "596ce7c5a29feccd80410069208fa09207032e67fd5df7262661e395b162671b",
+          "size": 157272568
+        }
+      }
+    },
+    {
+      "version": "32.0.2",
+      "release_date": "2025-11-29",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/pkgforge-dev/OBS-Studio-AppImage/releases/download/32.0.2-3%402026-01-01_1767255931/OBS_Studio-32.0.2-3-anylinux-x86_64.AppImage",
+          "provider": "pkgforge-dev",
+          "sha256": "5e317e8e1c09a3e9272312ecfa632dbfe76fba783e3faa449df985ed67613513",
+          "size": 200061736,
+          "mirrors": [
+            {
+              "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251129-063454/OBS-Studio_32.0.2-1-archimage5.0-full-x86_64.AppImage",
+              "provider": "ivan-hc-full",
+              "sha256": "543147d1640ab6cfe66ca934505e3a80364ad70269f74818bf6b55bc237b09af",
+              "size": 248547832
+            }
+          ]
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251129-063454/OBS-Studio_32.0.2-1-archimage5.0-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "affe2fa0cd0cf26d5c46ad15c4e4e29657e79cebbe6ff5e44ba71afc0b4b52e1",
+          "size": 145508856
+        }
+      }
+    },
+    {
+      "version": "32.0.1",
+      "release_date": "2025-10-18",
+      "artifacts": {
+        "browser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251018-063307/OBS-Studio_32.0.1-3-archimage4.3-full-x86_64.AppImage",
+          "provider": "ivan-hc-full",
+          "sha256": "fc24e473a1e154f00c95f8a809e141ff82db628aa61550bb2216aeaa8cc21310",
+          "size": 310286840
+        },
+        "nobrowser": {
+          "url": "https://github.com/ivan-hc/OBS-Studio-appimage/releases/download/20251018-063307/OBS-Studio_32.0.1-3-archimage4.3-lite-x86_64.AppImage",
+          "provider": "ivan-hc-lite",
+          "sha256": "c47e8cae08b2c235aef7eca0f1bd3234f204189921c3bf98091b265137609995",
+          "size": 208177656
+        }
+      }
+    }
+  ]
+}

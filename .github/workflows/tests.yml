@@ -1,0 +1,51 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - name: Unit tests (core is stdlib-only; plugin tests compile a tiny .so with gcc)
+        run: python -m unittest discover -s tests -v
+      - name: Shell scripts parse
+        run: for f in obs_launcher/builders/scripts/*.sh; do bash -n "$f"; done
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Wheel contains the manifest and build scripts
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          names = zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist()
+          for need in ("obs_launcher/data/versions.json",
+                       "obs_launcher/builders/scripts/build-source.sh",
+                       "obs_launcher/builders/scripts/bundle_appdir.py"):
+              assert need in names, f"missing from wheel: {need}"
+          print("ok:", len(names), "files")
+          PY
+      - name: Installed CLI runs
+        run: |
+          python -m pip install dist/*.whl
+          OBS_LAUNCHER_HOME="$RUNNER_TEMP/olh" obs-launcher --version
+          OBS_LAUNCHER_HOME="$RUNNER_TEMP/olh" obs-launcher instance list

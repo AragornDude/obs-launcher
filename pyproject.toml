@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obs-launcher"
+version = "0.1.0"
+description = "Run isolated, side-by-side OBS Studio instances on Linux: any version, per-instance GPU, plugins and settings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["obs", "obs-studio", "streaming", "recording", "launcher", "appimage", "linux"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Video :: Capture",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]
+
+[project.scripts]
+obs-launcher = "obs_launcher.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["obs_launcher*"]
+
+[tool.setuptools.package-data]
+obs_launcher = ["data/*.json", "builders/scripts/*"]

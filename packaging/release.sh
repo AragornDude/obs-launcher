@@ -8,6 +8,7 @@
 #   4. commits "Release v<version>", tags v<version>, pushes main and the tag
 #      -> the release workflow builds every format and attaches it to the GitHub release
 #   --local  also uploads the locally built files right away (if GitHub Actions is unavailable)
+#   RELEASE_TRAILER="Co-Authored-By: ..."  optional trailer line for the release commit
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -43,7 +44,7 @@ packaging/build.sh all
 
 git add -A
 if ! git diff --cached --quiet; then
-    git commit -q -m "Release $TAG"
+    git commit -q -m "Release $TAG" ${RELEASE_TRAILER:+-m "$RELEASE_TRAILER"}
 fi
 git tag -a "$TAG" -m "OBS Launcher $VERSION"
 echo "==> Pushing main and $TAG (GitHub Actions builds and publishes the release)"

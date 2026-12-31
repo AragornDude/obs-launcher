@@ -19,6 +19,6 @@
   <provides><binary>obs-launcher</binary></provides>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.1.0" date="2026-12-30"/>
+    <release version="0.1.0" date="2026-12-31"/>
   </releases>
 </component>

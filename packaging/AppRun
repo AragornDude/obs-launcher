@@ -1,0 +1,19 @@
+#!/bin/sh
+# Entry point of the bundled OBS Launcher (AppImage, tarball install, /opt in .deb/.rpm/Arch).
+# Works through symlinks (e.g. /usr/bin/obs-launcher -> /opt/obs-launcher/AppRun).
+HERE="$(dirname "$(readlink -f "$0")")"
+
+# The launcher strips every variable pointing inside this folder before starting OBS
+# (OBS outlives the launcher; an AppImage mount does not).
+export OBS_LAUNCHER_BUNDLE="$HERE"
+
+# The bundled OpenSSL doesn't know the distro's CA store location: use it if present,
+# else the CA bundle shipped with the Python runtime.
+if [ -z "${SSL_CERT_FILE:-}" ]; then
+    for f in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt \
+             /etc/ssl/ca-bundle.pem /etc/ssl/cert.pem "$HERE/opt/_internal/certs.pem"; do
+        if [ -r "$f" ]; then export SSL_CERT_FILE="$f"; break; fi
+    done
+fi
+
+exec "$HERE/opt/python3.12/bin/python3.12" -I -m obs_launcher "$@"

@@ -14,15 +14,11 @@ from typing import Optional
 from . import gpu, instances, versions
 from .config import Config
 from .instances import Instance
-from .util import LauncherError, now_iso, timestamp_for_filename
+from .util import LauncherError, child_env, now_iso, timestamp_for_filename
 
 MAX_LOGS = 50
 
 # Variables from the launcher's own process that must not leak into OBS.
-_STRIP_ENV = (
-    "VIRTUAL_ENV", "PYTHONHOME", "PYTHONPATH", "QT_PLUGIN_PATH", "QT_QPA_PLATFORM_PLUGIN_PATH",
-    "APPIMAGE", "APPDIR", "ARGV0", "OWD",
-)
 
 
 @dataclass
@@ -91,7 +87,7 @@ def build_plan(inst: Instance, cfg: Config, extra_args: Optional[list[str]] = No
         injected["APPDIR"] = str(exe.parent)
     injected.update(inst.custom_env)
 
-    env = {k: v for k, v in os.environ.items() if k not in _STRIP_ENV}
+    env = child_env()
     env.update(injected)
 
     args = list(inst.launch_args)

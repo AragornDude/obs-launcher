@@ -9,3 +9,7 @@ build/
 dist/
 # logs (e.g. saved build logs)
 *.log
+
+# packaging output
+/build/
+/dist/

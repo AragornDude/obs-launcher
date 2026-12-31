@@ -509,5 +509,17 @@ class PathCheckTests(TempHome):
         self.assertIn("/mnt/old/obs-portable", pathcheck.scan(self.inst).old_roots)
 
 
+class ChildEnvTests(unittest.TestCase):
+    def test_bundle_paths_and_launcher_vars_are_dropped(self):
+        from obs_launcher.util import child_env
+        env = child_env({
+            "OBS_LAUNCHER_BUNDLE": "/tmp/.mount_obs-laXYZ",
+            "SSL_CERT_FILE": "/tmp/.mount_obs-laXYZ/opt/certs.pem",
+            "APPIMAGE": "/home/u/OBS-Launcher.AppImage", "APPDIR": "/tmp/.mount_obs-laXYZ",
+            "VIRTUAL_ENV": "/x/.venv", "HOME": "/home/u", "WAYLAND_DISPLAY": "wayland-1",
+        })
+        self.assertEqual(env, {"HOME": "/home/u", "WAYLAND_DISPLAY": "wayland-1"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,4 +32,4 @@ obs-launcher = "obs_launcher.cli:main"
 include = ["obs_launcher*"]
 
 [tool.setuptools.package-data]
-obs_launcher = ["data/*.json", "builders/scripts/*"]
+obs_launcher = ["data/*.json", "data/*.svg", "builders/scripts/*"]

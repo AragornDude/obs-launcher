@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OBS Launcher
+GenericName=OBS Instance Manager
+Comment=Run isolated, side-by-side OBS Studio instances
+Exec=obs-launcher gui
+Icon=io.github.AragornDude.ObsLauncher
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=obs;obs-studio;streaming;recording;instances;launcher;
+StartupWMClass=io.github.AragornDude.ObsLauncher

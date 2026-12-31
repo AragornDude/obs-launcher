@@ -1,0 +1,81 @@
+name: release
+
+# Push a tag like v0.2.0 (packaging/release.sh does it) and every format below is built and
+# attached to the GitHub release. Each format is an independent job: delete a job to drop a track.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Tag matches the package version
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          test "v$v" = "$TAG" || { echo "tag $TAG != pyproject version $v"; exit 1; }
+      - name: Create the release if it doesn't exist
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            python3 packaging/release_notes.py "${TAG#v}" > notes.md
+            gh release create "$TAG" --title "OBS Launcher ${TAG#v}" --notes-file notes.md --verify-tag
+          fi
+
+  appimage:
+    needs: create-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: packaging/build.sh appimage
+      - run: gh release upload "$TAG" --clobber dist/*.AppImage dist/*.zsync
+
+  tarball:
+    needs: create-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: packaging/build.sh tarball
+      - run: gh release upload "$TAG" --clobber dist/*.tar.gz
+
+  native:
+    needs: create-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: packaging/build.sh native
+      - run: gh release upload "$TAG" --clobber dist/*.deb dist/*.rpm dist/*.pkg.tar.zst
+
+  checksums:
+    needs: [appimage, tarball, native]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: SHA256SUMS over everything attached to the release
+        run: |
+          mkdir assets && cd assets
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --skip-existing
+          rm -f SHA256SUMS
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber SHA256SUMS

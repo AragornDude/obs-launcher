@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import shlex
 import sys
@@ -375,6 +376,14 @@ def cmd_gui(args, cfg):
     try:
         from .gui.app import run
     except ImportError as exc:
+        msg = str(exc)
+        if ".so" in msg:
+            # PySide6 is there but Qt can't load a system library (minimal installs, containers).
+            lib = msg.split(":", 1)[0].strip()
+            raise LauncherError(
+                f"The GUI can't start: the system library {lib} is missing. Install your distribution's "
+                f"package that provides it (desktop systems normally have it; e.g. "
+                f"`apt-file search {lib}`, `dnf provides '*/{lib}'`, `pacman -F {lib}`).") from exc
         raise LauncherError(f"The GUI needs PySide6: pip install PySide6-Essentials ({exc})") from exc
     return run()
 
@@ -507,8 +516,22 @@ def _fold_args_option(argv: list[str]) -> list[str]:
     return out
 
 
+def _gui_available() -> bool:
+    if not (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")):
+        return False
+    import importlib.util
+    return importlib.util.find_spec("PySide6") is not None
+
+
 def main(argv=None) -> int:
     argv = _fold_args_option(list(sys.argv[1:] if argv is None else argv))
+    if not argv:
+        # Bare `obs-launcher` (or double-clicking the AppImage): open the app when we can.
+        if _gui_available():
+            argv = ["gui"]
+        else:
+            build_parser().print_help()
+            return 0
     args = build_parser().parse_args(argv)
     if getattr(args, "extra", None) and args.extra[:1] == ["--"]:
         args.extra = args.extra[1:]

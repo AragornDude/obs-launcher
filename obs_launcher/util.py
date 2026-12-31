@@ -63,3 +63,31 @@ def human_size(num: float) -> str:
 
 class LauncherError(Exception):
     """User-facing error; message is shown verbatim by CLI and GUI."""
+
+
+# Variables that describe the *launcher's* own environment (a venv, or the launcher's AppImage)
+# and must not leak into OBS or into AppImages the launcher runs.
+LAUNCHER_ENV = (
+    "VIRTUAL_ENV", "PYTHONHOME", "PYTHONPATH", "QT_PLUGIN_PATH", "QT_QPA_PLATFORM_PLUGIN_PATH",
+    "APPIMAGE", "APPDIR", "ARGV0", "OWD", "OBS_LAUNCHER_BUNDLE",
+)
+
+
+def child_env(base=None) -> dict:
+    """Environment for processes the launcher starts (OBS, AppImage extraction).
+
+    When the launcher runs from its own AppImage/bundle, AppRun sets OBS_LAUNCHER_BUNDLE to the
+    bundle's root; any variable pointing inside it (e.g. SSL_CERT_FILE) is dropped too. OBS
+    outlives the launcher, and an AppImage's mount disappears when the launcher exits.
+    """
+    import os
+    env = dict(os.environ if base is None else base)
+    bundle = env.get("OBS_LAUNCHER_BUNDLE", "")
+    out = {}
+    for k, v in env.items():
+        if k in LAUNCHER_ENV:
+            continue
+        if bundle and bundle in v:
+            continue
+        out[k] = v
+    return out

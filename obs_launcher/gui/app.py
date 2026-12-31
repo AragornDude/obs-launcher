@@ -369,7 +369,14 @@ class MainWindow(QMainWindow):
 def run() -> int:
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName("OBS Launcher")
-    app.setDesktopFileName("obs-launcher")
+    # Matches the installed .desktop file, so Wayland compositors/docks show the right icon.
+    app.setDesktopFileName("io.github.AragornDude.ObsLauncher")
+    from importlib.resources import files
+    from PySide6.QtGui import QIcon
+    icon = QIcon.fromTheme("io.github.AragornDude.ObsLauncher")
+    if icon.isNull():
+        icon = QIcon(str(files("obs_launcher") / "data" / "icon.svg"))
+    app.setWindowIcon(icon)
     w = MainWindow()
     w.show()
     return app.exec()

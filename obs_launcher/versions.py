@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from . import paths
-from .util import LauncherError, now_iso, read_json, write_json_atomic
+from .util import LauncherError, child_env, now_iso, read_json, write_json_atomic
 
 VARIANTS = ("browser", "nobrowser")
 VERSION_LABEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,79}$")
@@ -150,9 +150,7 @@ def extract_appimage(appimage: Path, workdir: Path, log: LogFn, cancel: Optional
         elif stale.exists():
             shutil.rmtree(stale)
     log(f"Extracting {appimage.name} ...")
-    env = dict(os.environ)
-    env.pop("APPIMAGE", None)
-    env.pop("APPDIR", None)
+    env = child_env()
     proc = subprocess.Popen(
         [str(appimage.resolve()), "--appimage-extract"],
         cwd=workdir,

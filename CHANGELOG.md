@@ -19,3 +19,5 @@ First public release.
 - Path check before launch: finds missing recording folders and scene files from configs made
   on another computer and offers fixes (folder mappings, portable-install remapping, old home
   folder).
+- Release formats: AppImage (with zsync updates), tarball with `install.sh`, and `.deb`, `.rpm`
+  and Arch packages. All are self-contained (bundled Python and Qt).

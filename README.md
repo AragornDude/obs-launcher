@@ -35,19 +35,32 @@ Bug reports are welcome.
 - **Build console.** Live logs for downloads and builds, with cancel and copy.
 - **Everything is scriptable** through the `obs-launcher` command line.
 
-## Requirements
-
-- Linux on x86-64
-- Python 3.10 or newer
-- PySide6 for the desktop app (installed automatically with the `gui` extra)
-- `docker` or `podman` for source builds and PPA repacks (Tiers 2 and 3). Downloading pre-built
-  versions doesn't need either.
-
 ## Install
 
-Clone the repository, then:
+Download from the [latest release](https://github.com/AragornDude/obs-launcher/releases/latest).
+Every format is self-contained (Python and Qt included) and runs on x86-64 Linux with glibc 2.28
+or newer.
+
+| Format | How |
+|---|---|
+| **AppImage** (any distro) | `chmod +x obs-launcher-*-x86_64.AppImage`, then run it. Running it with no arguments opens the app; with arguments it's the CLI. Symlink it into `~/.local/bin/obs-launcher` to use it as a command. Updates with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) or [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever). |
+| **Tarball** (any distro) | Extract it, then run `./install.sh`. This installs to `~/.local` without sudo (`--prefix /usr/local` with sudo for system-wide). `./uninstall.sh` removes it. |
+| **Debian / Ubuntu** | `sudo apt install ./obs-launcher_*_amd64.deb` |
+| **Fedora / openSUSE** | `sudo dnf install ./obs-launcher-*.x86_64.rpm` |
+| **Arch / Manjaro** | `sudo pacman -U obs-launcher-*-x86_64.pkg.tar.zst` |
+
+Building OBS versions from source or from the Ubuntu PPA (Tiers 2 and 3) also needs `docker` or
+`podman`. Downloading pre-built OBS versions doesn't need either.
+
+Uninstalling the launcher never deletes your instances. They stay in
+`~/.local/share/obs-launcher` until you delete that folder.
+
+### From source
+
+Needs Python 3.10 or newer:
 
 ```sh
+git clone https://github.com/AragornDude/obs-launcher
 cd obs-launcher
 python3 -m venv .venv
 .venv/bin/pip install '.[gui]'
@@ -168,6 +181,8 @@ To use your own manifest, host it anywhere, set `"manifest_url"` in `config.json
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -e '.[gui]'
 .venv/bin/python -m unittest discover -s tests
+packaging/build.sh            # build every release format into dist/
+packaging/release.sh X.Y.Z    # bump, tag and push; GitHub Actions publishes the release
 ```
 
 Set `OBS_LAUNCHER_HOME=/some/folder` to keep test data away from your real instances.

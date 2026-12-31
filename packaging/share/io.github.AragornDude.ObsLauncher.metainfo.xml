@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.AragornDude.ObsLauncher</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>OBS Launcher</name>
+  <summary>Run isolated, side-by-side OBS Studio instances</summary>
+  <description>
+    <p>OBS Launcher manages isolated OBS Studio instances on Linux. Each instance has its own
+    OBS version, scenes, profiles, plugins and GPU choice, without touching the system's OBS.</p>
+    <p>Versions are downloaded as pre-built AppImages, repacked from the official Ubuntu PPA, or
+    built from any GitHub tag, commit, branch or pull request in a throwaway container.</p>
+    <p>Not affiliated with the OBS Project.</p>
+  </description>
+  <launchable type="desktop-id">io.github.AragornDude.ObsLauncher.desktop</launchable>
+  <url type="homepage">https://github.com/AragornDude/obs-launcher</url>
+  <url type="bugtracker">https://github.com/AragornDude/obs-launcher/issues</url>
+  <developer id="io.github.aragorndude"><name>AragornDude</name></developer>
+  <provides><binary>obs-launcher</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-30"/>
+  </releases>
+</component>
